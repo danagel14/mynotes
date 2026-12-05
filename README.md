@@ -1,44 +1,65 @@
-# המחברת שלי
+# My Notes
 
-אפליקציית פתקים בכתב יד לאייפד, בסגנון Notability. חינמית, בלי מנוי ובלי שרת.
-כל המחברות נשמרות רק במכשיר שלך.
+A free, Notability-style handwriting notes app for iPad and Apple Pencil.
+It runs in Safari as an installable web app (PWA): no App Store, no subscription, no server.
+Your notes never leave your device.
 
-## מה יש בה
-- כתיבה בעט עם רגישות ללחץ, מרקר, מחק, ובחירה בלאסו (הזזה, שכפול, שינוי צבע, מחיקה)
-- ביטול וחזרה
-- דפים עם שורות, משבצות, נקודות או ריקים
-- ייבוא PDF (מצגות ותרגולים) וכתיבה מעליהם
-- קורסים (תיקיות) עם צבעים, וחיפוש לפי שם
-- הקלטה מסונכרנת: לחיצה על מילה בדף קופצת לרגע בהקלטה שבו נכתבה
-- זום בצביטה בשתי אצבעות
-- ייצוא מחברת ל-PDF
-- גיבוי ושחזור של כל המחברות לקובץ אחד
-- עובדת גם בלי אינטרנט, אחרי הפתיחה הראשונה
+**Open the app:** https://danagel14.github.io/mynotes/
 
-## התקנה באייפד (פעם אחת, בחינם)
+## Features
 
-האפליקציה צריכה כתובת אינטרנט כדי שספארי יוכל לפתוח אותה. GitHub Pages נותן כתובת כזו בחינם.
+- **Handwriting:** pressure-sensitive pen, highlighter, stroke eraser, and a lasso to move, duplicate, recolor or delete ink
+- **Palm rejection:** the Pencil writes and your finger scrolls. An optional finger-writing mode works with one finger to write and two to scroll.
+- **Paper:** lined, grid, dotted or blank pages, plus pinch to zoom
+- **PDF annotation:** import lecture slides or worksheets and write on top of them
+- **Courses:** organize notebooks into color-coded folders and search them by title
+- **Synced audio recording:** tap any word on the page to jump to the moment in the recording when it was written. During playback, ink that hasn't been written yet appears faded.
+- **Export:** save any notebook as a PDF
+- **Backup and restore:** export all notebooks, PDFs and recordings to a single file to keep or move to another device
+- **Offline:** works without internet after the first visit
+- **Undo and redo**, plus a Hebrew right-to-left interface
 
-1. נכנסים ל-github.com ופותחים חשבון (אם אין).
-2. לוחצים על **New repository**, נותנים שם (למשל `mynotes`), בוחרים **Public** ולוחצים **Create repository**.
-3. לוחצים על **uploading an existing file** וגוררים את **כל הקבצים והתיקייה vendor** מתוך התיקייה שחולצה מה-zip
-   (לא את התיקייה עצמה: `index.html` צריך להיות ברמה העליונה). לוחצים **Commit changes**.
-4. נכנסים ל-**Settings ← Pages**. תחת **Branch** בוחרים `main` ו-`/ (root)` ולוחצים **Save**.
-5. אחרי דקה-שתיים מופיעה כתובת כמו `https://השם-שלך.github.io/mynotes/`.
-6. פותחים את הכתובת **בספארי** באייפד ← כפתור השיתוף ← **הוספה למסך הבית**.
+## Install on iPad
 
-מעכשיו פותחים אותה מהאייקון במסך הבית, כמו כל אפליקציה.
+1. Open https://danagel14.github.io/mynotes/ in **Safari**.
+2. Tap the **Share** button, then **Add to Home Screen**.
+3. From then on, always launch it from the Home Screen icon.
 
-## חשוב לדעת
-- **פותחים תמיד מהאייקון במסך הבית.** אם פותחים רק כאתר בספארי, iOS עלול למחוק את הנתונים אחרי שבוע בלי שימוש.
-- **גיבוי:** הכפתור בצורת גליל בספרייה יוצר קובץ גיבוי. כדאי לשמור אותו ב-iCloud Drive מדי פעם.
-  אותו קובץ גם מעביר את המחברות למכשיר אחר.
-- **הקלטה:** בפעם הראשונה ספארי מבקש הרשאה למיקרופון. ההקלטה נעצרת אם יוצאים מהאפליקציה
-  או אם המסך ננעל, אז משאירים אותה פתוחה בזמן ההרצאה.
-- **כתיבה באצבע:** בתפריט "עוד" (שלוש נקודות). כשהיא פעילה, כותבים באצבע אחת וגוללים בשתיים.
-  כשהיא כבויה, כותבים רק בעט, והאצבע גוללת. כך כף היד שנחה על המסך לא משאירה סימנים.
+> **Important:** iOS may clear the storage of a website that hasn't been used for 7 days.
+> Apps added to the Home Screen are exempt, so always open the app from its icon.
+> Make a backup from time to time with the backup button in the library.
 
-## עדכון גרסה
-מעלים את הקבצים החדשים לאותו מאגר ב-GitHub (מחליפים את הישנים).
-האפליקציה באייפד מתעדכנת בפעם הבאה שפותחים אותה עם אינטרנט, ואולי צריך לפתוח אותה פעמיים.
-המחברות לא נפגעות בעדכון.
+## Privacy
+
+Everything is stored locally in the browser's IndexedDB on your device.
+Nothing is uploaded anywhere, and the app makes no network requests besides loading its own files.
+Microphone access is used only while you are recording.
+
+## Tech
+
+- Plain HTML, CSS and JavaScript in a single `index.html`, with no build step
+- Pointer Events with Apple Pencil pressure, drawn on `<canvas>`
+- [PDF.js](https://github.com/mozilla/pdf.js) 3.11.174 for rendering PDFs
+- [jsPDF](https://github.com/parallax/jsPDF) 2.5.1 for PDF export
+- `MediaRecorder` for audio, with each stroke timestamped against the active recording
+- A service worker (`sw.js`) caches the app for offline use
+
+```
+index.html        the whole app
+sw.js             offline cache
+manifest.json     install metadata (name, icons, colors)
+icon-*.png        app icons
+vendor/           PDF.js and jsPDF
+```
+
+## Updating
+
+Replace the files in this repository with the new versions.
+The installed app picks up the update the next time it is opened online. You may need to open it twice.
+Updating does not affect your saved notes.
+
+## Known limitations
+
+- Recording stops if you switch apps or lock the screen, so keep the app open during a lecture.
+- Notes live on one device. To move them, use backup and restore.
+- Text boxes and shapes are not supported yet.
